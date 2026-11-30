@@ -25,11 +25,12 @@ python jeu_nombre_secret.py
 4. Tu gagnes si tu trouves le nombre avant d'épuiser tes essais, sinon le nombre secret est révélé.
 5. Plus ton score est petit , plus tu es un bon joeur
 6. Calcul du score:
-        si faible ----> soit  nbr_essai < max_essai / 2:
+
+        if  nbr_essai < max_essai / 2:
             alpha = 9
-        sinon si un peu moins faible ----> soit  max_essai / 2 <= nbr_essai < max_essai * (3 / 4):
+        elif max_essai / 2 <= nbr_essai < max_essai * (3 / 4):
             alpha = 16
-        sinon  ----> (donc nbr_essaie élevé):
+        else:
             alpha = 30
 
         L'objectif de alpha est est de pénaliser le score en fonction du niveau et du nombre d'essaie.
@@ -89,24 +90,28 @@ Score de la partie : 3.0
 
 | Fonction             | Rôle |
 |---                           |---|
-| `convertir_en_entier(texte)` | Convertit une saisie en entier, renvoie `None` si impossible |
-| `choisir_niveau()`           | Demande le niveau jusqu'à obtenir un choix valide, renvoie `(a, b, max_essai)` |
-| `generer_nombre(a, b)`       | Tire le nombre secret avec `random.randint` (bornes incluses) |
-| `demander_nombre()`           | Demande un entier jusqu'à ce que la saisie soit valide |
+| ` utilitaires.py`    | Module contenant : `convertir_en_entier(texte)`Convertit une saisie en entier, renvoie `None` si impossible ;`ouvrir_fichier(nom_fichier="historique.csv", mode="r")` qui teste bein l'ouvertuere des fichiers |
+| `logic.py`           | utilise `generer_nombre()` , `demander_nombre()` ,`verifier_proposition() ` nécessaires pour le déroulement du jeu |
+| `generer_nombre(a, b)`| Tire le nombre secret avec `random.randint` (bornes incluses) |
+| `history.py`         |contient `historique(nom_joueur, nouveau_score, nbr_essai, nom_fichier="historique.csv") `responsable de la création d'un fichier d'historique|
 | `verifier_proposition(secret, proposition)` | Renvoie `-1` (trop petit), `1` (trop grand) ou `0` (trouvé) |
-| `jouer_partie(a, b, max_essai)` | Boucle de jeu : essais, indices, victoire ou défaite |
-| `identite_joueur()` | sert a récuperer le pseudo |
-| `ouvrir_fichier(nom_fichier="historique.csv", mode="r")` | sert a récuperer tester l'overture des fichiers: gestion des erreurs |
-| `identite_joueur()` | sert a récuperer le pseudo |
-| `historique(nom_joueur, nouveau_score, nbr_essai, nom_fichier="historique.csv")` | sert à mettre toute l'historique dans un csv |
+| ` game.py`                                  | responsble du jeu : met toute la logique du jeu dans `jouer_partie(a, b, max_essai)` |
+| `main.py`                              | fichier du programme principal (utilise pour tester aussi ici) |
+
+> Ce qui est particulièrement intérressant avec `history.py` et sa fameuse fonction est qu'elle teste d'abord si le joueur existe dans le fichier avant de l'ajouter, ce qui permet de n'avoir qu'une ligne dans la base,laquelle est ici de type csv.
 
 
 
 ## Pistes d'amélioration
 
 -  Option «Rejouer ?» +  Interface graphique
-
 -  Mode «l'ordinateur devine» (recherche dichotomique)
+
+-proposit
+
+## quelques limites prioritaires
+- l'historique n'enrégitre pas le niveau choisit(important pour comparer les joueurs)
+- l'historique actuel ne fait que le cummulé des scores,déséquilibres de comparaisons( réflexion déja engagée dessus)
 
 ## Licence
 
