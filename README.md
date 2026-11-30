@@ -13,7 +13,8 @@ Et avec des scores adaptés.
 ## Lancement le jeu
 
 ```bash
-python jeu_nombre_secret.py
+git clone ...... all modules
+python main.py
 
 ```
 
@@ -26,15 +27,19 @@ python jeu_nombre_secret.py
 5. Plus ton score est petit , plus tu es un bon joeur
 6. Calcul du score:
 
+
+        
+        L'objectif de alpha est est de pénaliser le score en fonction du niveau et du nombre d'essaie.
+        Donc alpha plus grand si niveau facile ou nombre essaies élevés
+
+
+
         if  nbr_essai < max_essai / 2:
             alpha = 9
         elif max_essai / 2 <= nbr_essai < max_essai * (3 / 4):
             alpha = 16
         else:
             alpha = 30
-
-        L'objectif de alpha est est de pénaliser le score en fonction du niveau et du nombre d'essaie.
-        Donc alpha plus grand si niveau facile ou nombre essaies élevés
 
         if a == -20 and b == 120: ---->   niveau difficle : on lui favorise un bon score 
             alpha -= 3
@@ -107,11 +112,10 @@ Score de la partie : 3.0
 -  Option «Rejouer ?» +  Interface graphique
 -  Mode «l'ordinateur devine» (recherche dichotomique)
 
--proposit
 
 ## quelques limites prioritaires
 - l'historique n'enrégitre pas le niveau choisit(important pour comparer les joueurs)
-- l'historique actuel ne fait que le cummulé des scores,déséquilibres de comparaisons( réflexion déja engagée dessus)
+- l'historique actuel ne conserve que le meilleur score.
 
 ## Licence
 
