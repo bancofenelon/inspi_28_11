@@ -2,8 +2,10 @@
 # ce module est celui responsable de l'historique: 
 # il importe la depandance ouvrir_fichier qui teste les exceptions 
 
+
 from utilitaires import ouvrir_fichier
 
+import csv 
 
 def historique(nom_joueur, nouveau_score, nbr_essai, nom_fichier="historique.csv"):
     lignes = []
@@ -12,7 +14,7 @@ def historique(nom_joueur, nouveau_score, nbr_essai, nom_fichier="historique.csv
     history = ouvrir_fichier(nom_fichier, mode="r")
     lecteur = csv.reader(history)
     for ligne in lecteur:
-        if ligne and ligne[0].lower() == nom_joueur.lower():
+        if ligne and ligne[0].lower() == nom_joueur[0].lower():
             joueur_trouve = True
             ancien_score = float(ligne[1])
             if nouveau_score < ancien_score:
@@ -25,9 +27,10 @@ def historique(nom_joueur, nouveau_score, nbr_essai, nom_fichier="historique.csv
     history.close()  # Obligatoire avant de rouvrir en écriture
 
     # Ajout si  c'est un nouveau joueur
+        # Ajout si c'est un nouveau joueur
     if not joueur_trouve:
-        print(f"Nouveau joueur enregistré : {nom_joueur}")
-        lignes.append([nom_joueur, str(nouveau_score), str(nbr_essai)])
+        print(f"Nouveau joueur enregistré : {nom_joueur[0]}")
+        lignes.append([nom_joueur[0], str(nouveau_score), str(nbr_essai)])
 
     # Ouverture en écriture avec la fonction pour mettre ses scores 
     history = ouvrir_fichier(nom_fichier, mode="w")
