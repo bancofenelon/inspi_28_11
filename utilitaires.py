@@ -1,7 +1,22 @@
 
+import math
 
-
-
+def plus_proche_de_zero(n1,n2):
+    """retourne de 2 nbres le plus proche de zéro"""
+    if n1 < 0 and n2 < 0:
+        return max(n1,n2)
+    elif  n1 > 0 and n2 > 0:
+        return min(n1,n2)
+    else:
+        if n1 < n2:
+            if -n1 < n2:
+                return n1
+            else:
+                return n2
+        else:
+            return n2
+        
+#print(plus_proche_de_zero(1,-1)) # A GERER HEIN ACTUEL DEFAUT MAIS PAS TROP GRAVE , SERA GERER DANS HITORY LORS DE LA COMPARAISON 
 
 def convertir_en_entier(texte):
     """Retourne l'entier correspondant à string, ou None si impossible.

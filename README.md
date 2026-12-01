@@ -1,21 +1,18 @@
-# Jeu du nombre secret : Révision de ma faculté algorithimque 
+# Jeu du nombre secret : révision de ma faculté algorithmique
 
-Petit jeu en console écrit en Python : l'ordinateur tire un nombre au hasard, et tu dois le deviner en un nombre limité d'essais. À chaque proposition, le programme indique si ton nombre est trop petit ou trop grand.
-Et avec des scores adaptés.
-
+Petit jeu en console écrit en Python : l'ordinateur tire un nombre au hasard, et tu dois le deviner en un nombre limité d'essais. À chaque proposition, le programme indique si ton nombre est trop petit ou trop grand. Un score tient compte du nombre d'essais utilisés **et** de la difficulté du niveau choisi.
 
 ## Outils
 
-- Python (3.6 ou plus récent)
-- Aucune dépendance externe (uniquement les bibliothèques  : `random`,`datetime`)
+- Python 3.6 ou plus récent
+- Aucune dépendance externe (uniquement les bibliothèques standards : `random`, `datetime`, `math`, `csv`)
 
-
-## Lancement le jeu
+## Lancer le jeu
 
 ```bash
-git clone ...... all modules
+git clone <url-du-depot>
+cd <dossier-du-depot>
 python main.py
-
 ```
 
 ## Règles
@@ -24,100 +21,108 @@ python main.py
 2. Le programme tire un nombre secret dans la plage du niveau (bornes incluses).
 3. Propose un nombre : le programme répond « Trop petit » ou « Trop grand ».
 4. Tu gagnes si tu trouves le nombre avant d'épuiser tes essais, sinon le nombre secret est révélé.
-5. Plus ton score est petit , plus tu es un bon joeur
-6. Calcul du score:
-
-
-        
-        L'objectif de alpha est est de pénaliser le score en fonction du niveau et du nombre d'essaie.
-        Donc alpha plus grand si niveau facile ou nombre essaies élevés
-
-
-
-        if  nbr_essai < max_essai / 2:
-            alpha = 9
-        elif max_essai / 2 <= nbr_essai < max_essai * (3 / 4):
-            alpha = 16
-        else:
-            alpha = 30
-
-        if a == -20 and b == 120: ---->   niveau difficle : on lui favorise un bon score 
-            alpha -= 3
-        if a == 1 and b == 100:  ---->   niveau moyen : on lui favorise un bon score  relativement 
-            alpha -= 0.5
-
-        score = round((nbr_essai * alpha) / 100, 2)  ---->   formule implémentée pour le score 
-
-Une saisie invalide (texte, champ vide) est refusée et **ne consomme pas d'essai**.
+5. Une saisie invalide (texte, champ vide) est refusée et **ne consomme pas d'essai**.
+6. **Plus ton score est petit, meilleur tu es.**
 
 ## Niveaux
 
-| Niveau        | Plage     | Essais |
-|---------------|-----------|--------|
-| 1 - Facile    | 1  à    70|    12  |
-| 2 - Moyen     | 1  à   100|     8  |
-| 3 - Difficile |-20 à   120|     5  |
+| Niveau        | Plage      | Valeurs | Essais optimum | Essais donnés | Marge |
+|---------------|------------|---------|----------------|---------------|-------|
+| 1 - Facile    | 1 à 70     | 70      | 7              | 10            | 3     |
+| 2 - Moyen     | 1 à 100    | 100     | 7              | 8             | 1     |
+| 3 - Difficile | -20 à 120  | 141     | 8              | 8             | 0     |
+
+> **Essais optimum** : avec une recherche dichotomique parfaite (couper l'intervalle en deux à chaque essai), `N` valeurs demandent `⌈log2(N)⌉` essais au plus. La **marge** est la différence entre les essais donnés et cet optimum.
+> Au niveau difficile, la marge est nulle : il faut jouer la dichotomie parfaite, sans aucune erreur. Ce niveau est un jeu de méthode, pas de chance.
+**info** :En effet , la formule optimum = log_2(N) représente le nombre minimal d'étapes (ou de bits) dans le pire des cas pour distinguer $N$ possibilités à l'aide de décisions binaires
+
+## Calcul du score
+
+L'objectif est de faire un score positivement corrélé avec le nombre d'éssais 
+le niveau choisi.N'oublions pas que dans notre cas ici, plus le score est faible , plus il est meilleur et donc entre guillemet, "plus il évolue!".
+
+```
+optimum = ceil(log2(N))                        N = b - a + 1 (nombre de valeurs possibles)
+score   = nbr_essai × max_essai / optimum² -1    (arrondi à 2 décimales)
+```
+
+La formule combine deux facteurs :
+
+- **`nbr_essai / optimum`** : comparaison avec la stratégie parfaite. Une valeur de 1.0 signifie « aussi efficace que la dichotomie ».
+- **`max_essai / optimum`** : mesure de la marge du niveau. Plus le niveau est serré (peu d'essais en plus de l'optimum), plus ce facteur est petit, donc plus le score est bon.
+
+- ** -1 **: pour la logique de faible équivaut à bon puisque tous ce qui ratent ont jusque là un score nul .
 
 
-> Avec une recherche dichotomique parfaite, `n` essais permettent de couvrir au plus `2^n - 1` valeurs. Le niveau difficile (5 essais, 141 valeurs possibles) est donc très exigeant : la chance semble  y joué  un grand rôle donc .
+Conséquences :
+
+- moins d'essais utilisés donne un meilleur score (plus petit) ;
+- à nombre d'essais égal, un niveau plus difficile donne un meilleur score.
+- **Attention! :** `0` est la norme pour le jeu.Donc plus votre score se rapproche de zéro plus il est un bon score au fait.(c'est toute la logique du **-1**)
+
+| Essais utilisés | Facile | Moyen | Difficile |
+|-----------------|--------|-------|-----------|
+| 4               | 0.82   | 0.65  | 0.50      |
+| 6               | 1.22   | 0.98  | 0.75      |
+| 8               | 1.63   | 1.31  | 1.00      |
+
+Le score est calculé à partir de `a`, `b` et `max_essai` uniquement : la formule est la même 
+pour tous les niveaux.
+
+```python
+def calculer_score(nbr_essai, a, b, max_essai):
+    """Plus le score est petit, meilleur il est. Négatif = très bon."""
+    optimum = math.ceil(math.log2(b - a + 1))
+    return round(nbr_essai * max_essai / optimum ** 2 - 1, 2)
+```
+Donc -0.02 est toléré à -0.18 (pour un même niveau si vous voulez).
 
 ## Exemple de partie
 
 ```text
- nom : 1
+ pseudo : tom2
 INFO:
 1 - Facile
 2 - Moyen
 3 - Difficile
 Choisissez le numéro correspondant pour jouer !
-zzz
-Entrée invalide : tapez 1, 2 ou 3.
-INFO:
-1 - Facile
-2 - Moyen
-3 - Difficile
-Choisissez le numéro correspondant pour jouer !
-1
-Le nombre secret est compris entre 1 et 70. Vous avez 12 essais.
+2
+Le nombre secret est compris entre 1 et 100. Vous avez 8 essais.
 Plus votre score est petit plus vous en avez un meilleur!
-Entrez un nombre pour deviner le nombre secret : jjj
-Vous devez entrer un entier.
-Entrez un nombre pour deviner le nombre secret : 23
-Trop grand. Essais restants : 11
-Entrez un nombre pour deviner le nombre secret : 16
-Trop petit. Essais restants : 10
-Entrez un nombre pour deviner le nombre secret : 19
+Entrez un nombre pour deviner le nombre secret : 50
+Trop petit. Essais restants : 7
+Entrez un nombre pour deviner le nombre secret : 75
+Trop petit. Essais restants : 6
+Entrez un nombre pour deviner le nombre secret : 83
 Bravo ! Trouvé en 3 essai(s).
-Score de la partie : 3.0
+Score de la partie : -0.02
+Nouveau joueur enregistré : tom2
 ```
 
 ## Structure du code
 
-| Fonction             | Rôle |
-|---                           |---|
-| ` utilitaires.py`    | Module contenant : `convertir_en_entier(texte)`Convertit une saisie en entier, renvoie `None` si impossible ;`ouvrir_fichier(nom_fichier="historique.csv", mode="r")` qui teste bein l'ouvertuere des fichiers |
-| `logic.py`           | utilise `generer_nombre()` , `demander_nombre()` ,`verifier_proposition() ` nécessaires pour le déroulement du jeu |
-| `generer_nombre(a, b)`| Tire le nombre secret avec `random.randint` (bornes incluses) |
-| `history.py`         |contient `historique(nom_joueur, nouveau_score, nbr_essai, nom_fichier="historique.csv") `responsable de la création d'un fichier d'historique|
-| `verifier_proposition(secret, proposition)` | Renvoie `-1` (trop petit), `1` (trop grand) ou `0` (trouvé) |
-| ` game.py`                                  | responsble du jeu : met toute la logique du jeu dans `jouer_partie(a, b, max_essai)` |
-| `main.py`                              | fichier du programme principal (utilise pour tester aussi ici) |
+| Fichier          | Contenu |
+|------------------|---------|
+| `utilitaires.py` | `convertir_en_entier(texte)` : convertit une saisie en entier, renvoie `None` si impossible. `ouvrir_fichier(nom_fichier="historique.csv", mode="r")` : ouvre un fichier en gérant les erreurs. |
+| `logic.py`       | Fonctions nécessaires au déroulement du jeu : `generer_nombre(a, b)` (tire le secret avec `random.randint`, bornes incluses), `demander_nombre()` (redemande jusqu'à une saisie valide), `verifier_proposition(secret, proposition)` (renvoie `-1` trop petit, `1` trop grand, `0` trouvé). |
+| `game.py`        | `jouer_partie(a, b, max_essai)` : boucle de jeu complète, et `calculer_score(nbr_essai, a, b, max_essai)` qui calcule le score. |
+| `history.py`     | `historique(nom_joueur, nouveau_score, nbr_essai, nom_fichier="historique.csv")` : crée et met à jour le fichier d'historique. |
+| `main.py`        | Programme principal (sert aussi de point d'essai). |
 
-> Ce qui est particulièrement intérressant avec `history.py` et sa fameuse fonction est qu'elle teste d'abord si le joueur existe dans le fichier avant de l'ajouter, ce qui permet de n'avoir qu'une ligne dans la base,laquelle est ici de type csv.
-
-
+> Point intéressant de `history.py` : la fonction vérifie d'abord si le joueur existe déjà dans le fichier avant de l'ajouter, ce qui garantit une seule ligne par joueur dans la base (au format CSV).
 
 ## Pistes d'amélioration
 
--  Option «Rejouer ?» +  Interface graphique
--  Mode «l'ordinateur devine» (recherche dichotomique)
+- [ ] Option « Rejouer ? » et interface graphique
+- [ ] Mode « l'ordinateur devine » (recherche dichotomique): joueur vs ordinateur
+- [ ] Tests unitaires avec `pytest` (`verifier_proposition`, `convertir_en_entier`, `calculer_score`)
 
+## Limites connues
 
-## quelques limites prioritaires
-- l'historique n'enrégitre pas le niveau choisit(important pour comparer les joueurs)
-- l'historique actuel ne conserve que le meilleur score.
+- L'historique n'enregistre pas le niveau choisi. Le score intègre déjà la difficulté, ce qui rend la comparaison raisonnable, mais enregistrer le niveau qui  reste utile pour l'affichage.
+- L'historique ne conserve que le meilleur score de chaque joueur.
+
 
 ## Licence
 
 Distribué sous licence MIT. Voir le fichier `LICENSE`.
-
