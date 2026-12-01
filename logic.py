@@ -9,8 +9,7 @@ from utilitaires import convertir_en_entier
 def identite_joueur():
     """on receuille pe pseudo de l'utilisateur """
     nom = input(" pseudo : ").strip()
-    score = 0
-    return nom,score
+    return nom
 
 
 
@@ -21,13 +20,14 @@ def choisir_niveau():
         2: (1, 100, 8),
         3: (-20, 120, 8)}
     while True:
-        saisie = input(
+        level = input(
             "INFO:\n1 - Facile\n2 - Moyen\n3 - Difficile\n"
             "Choisissez le numéro correspondant pour jouer !\n")
-        niveau = convertir_en_entier(saisie)
+        niveau = convertir_en_entier(level)
         if niveau in parametres.keys():     # TANT QUE PAS ça ON CONTINUE
-            return parametres[niveau]  # il devient un tubple compris de tuple 
+            return parametres[niveau],niveau   # on a un tuple dont la 2EME  Valeur est un tupe a ne pas oublier 
         print("Entrée invalide : tapez 1, 2 ou 3.")
+        
 
 
 
