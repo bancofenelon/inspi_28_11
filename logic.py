@@ -22,7 +22,7 @@ def choisir_niveau():
     while True:
         level = input(
             "INFO:\n1 - Facile\n2 - Moyen\n3 - Difficile\n"
-            "Choisissez le numéro correspondant pour jouer !\n")
+            "Choisissez le numéro correspondant pour jouer !  ")
         niveau = convertir_en_entier(level)
         if niveau in parametres.keys():     # TANT QUE PAS ça ON CONTINUE
             return parametres[niveau],niveau   # on a un tuple dont la 2EME  Valeur est un tupe a ne pas oublier 

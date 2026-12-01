@@ -1,8 +1,7 @@
 ## Utf-8 inspiration__: mes heures de pauses dans des voyages du coding ....!
 # -- le progaramme est aussi une modélisation du monde. Fen!!
 
-# git commit -m"sytème de score revu:logique du log2,logique du 0 , ajout du niveau dans history,readme readapté
-#  score-deleted of identite_joueur"
+
 
 # ON IMPORTE LES MODULE DONT ON A BESOIN 
 
