@@ -1,17 +1,17 @@
-# Jeu du nombre secret : révision de ma faculté algorithmique
+# Jeu du nombre secret : Un peu  d'algorithmique!s
 
 Petit jeu en console écrit en Python : l'ordinateur tire un nombre au hasard, et tu dois le deviner en un nombre limité d'essais. À chaque proposition, le programme indique si ton nombre est trop petit ou trop grand. Un score tient compte du nombre d'essais utilisés **et** de la difficulté du niveau choisi.
 
 ## Outils
 
-- Python 3.6 ou plus récent
+- Python + IDE
 - Aucune dépendance externe (uniquement les bibliothèques standards : `random`, `datetime`, `math`, `csv`)
 
-## Lancer le jeu
+## Lancement 
 
 ```bash
-git clone <url-du-depot>
-cd <dossier-du-depot>
+git clone https://github.com/bancofenelon/inspi_28_11.git/
+cd inspi_28_11
 python main.py
 ```
 
@@ -38,8 +38,8 @@ python main.py
 
 ## Calcul du score
 
-L'objectif est de faire un score positivement corrélé avec le nombre d'éssais 
-le niveau choisi.N'oublions pas que dans notre cas ici, plus le score est faible , plus il est meilleur et donc entre guillemet, "plus il évolue!".
+L'objectif est de faire un score dépendant du nombre d'éssais 
+et du niveau choisi.N'oublions pas que dans notre cas ici, plus le score est faible , plus il est meilleur et donc entre guillemet, "plus il évolue!".
 
 ```
 optimum = ceil(log2(N))                        N = b - a + 1 (nombre de valeurs possibles)
@@ -54,7 +54,7 @@ La formule combine deux facteurs :
 - ** -1 **: pour la logique de faible équivaut à bon puisque tous ce qui ratent ont jusque là un score nul .
 
 
-Conséquences :
+**Conséquences :**
 
 - moins d'essais utilisés donne un meilleur score (plus petit) ;
 - à nombre d'essais égal, un niveau plus difficile donne un meilleur score.
@@ -73,9 +73,16 @@ pour tous les niveaux.
 def calculer_score(nbr_essai, a, b, max_essai):
     """Plus le score est petit, meilleur il est. Négatif = très bon."""
     optimum = math.ceil(math.log2(b - a + 1))
-    return round(nbr_essai * max_essai / optimum ** 2 - 1, 2)
+    return round(nbr_essai * max_essai / optimum ** 2  - 1, 2)
 ```
 Donc -0.02 est toléré à -0.18 (pour un même niveau si vous voulez).
+
+**Attention! :** la palge des valeurs pour le score ici est de -1 à  2 environ
+- -1 est le score maximal donc si vous épuisez tous les éssais quelque soit le niveau
+- 0 est le meilleur score pour le niveau difficle
+-  0.31 est celui du niveau intermédiaire
+-  1.94 est celui du niveau facile 
+
 
 ## Exemple de partie
 
@@ -97,6 +104,20 @@ Entrez un nombre pour deviner le nombre secret : 83
 Bravo ! Trouvé en 3 essai(s).
 Score de la partie : -0.02
 Nouveau joueur enregistré : tom2
+
+ pseudo : yomi
+INFO:
+1 - Facile
+2 - Moyen
+3 - Difficile
+Choisissez le numéro correspondant pour jouer !
+3
+Le nombre secret est compris entre -20 et 120. Vous avez 8 essais.
+Plus votre score est petit plus vous en avez un meilleur!
+Entrez un nombre pour deviner le nombre secret : 108
+Bravo ! Trouvé en 1 essai(s).
+Score de la partie : 0.0
+Nouveau joueur enregistré : yomi
 ```
 
 ## Structure du code
@@ -113,9 +134,8 @@ Nouveau joueur enregistré : tom2
 
 ## Pistes d'amélioration
 
-- [ ] Option « Rejouer ? » et interface graphique
-- [ ] Mode « l'ordinateur devine » (recherche dichotomique): joueur vs ordinateur
-- [ ] Tests unitaires avec `pytest` (`verifier_proposition`, `convertir_en_entier`, `calculer_score`)
+- Option « Rejouer ? » et interface graphique
+- Mode « l'ordinateur devine » (recherche dichotomique): joueur vs ordinateur
 
 ## Limites connues
 

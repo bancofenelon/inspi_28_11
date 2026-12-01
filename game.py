@@ -9,7 +9,7 @@ import math
 def calculer_score(nbr_essai, a, b, max_essai):
     """Plus le score est petit, meilleur il est. Négatif = très bon."""
     optimum = math.ceil(math.log2(b - a + 1))
-    return round(nbr_essai * max_essai / optimum ** 2 - 1, 2)
+    return round(  ((nbr_essai * max_essai) /  ( optimum ** 2) - 1)   , 2)
 
 
 def jouer_partie(a, b, max_essai):

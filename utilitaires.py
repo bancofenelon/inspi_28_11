@@ -1,5 +1,10 @@
 
 import math
+import datetime as dt 
+
+def compte_a_rebours():
+    """fonction qui va évaluer la durée de chaque session """
+    pass
 
 def plus_proche_de_zero(n1,n2):
     """retourne de 2 nbres le plus proche de zéro"""
