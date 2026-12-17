@@ -2,43 +2,47 @@
 import GamePhilosophia
 
 
+
 def choisir_proposition(bas, haut):
-    """Propose le milieu de l'intervalle où le secret se trouve forcément
-    , la règle dichotomique."""
+    """Propose le milieu de l'intervalle où le secret se trouve forcément selon
+    la règle dichotomique."""
     return (bas + haut) // 2
 
 
+
+
 def mettre_a_jour_bornes(bas, haut, proposition, resultat):
-    """Réduit l'intervalle selon le verdict de verifier_proposition.
-    conformément a la règle dicho.
-    """
+    """Réduit l'intervalle selon le verdict de verifier_proposition,
+    conformément à la règle dichotomique."""
     if resultat == -1:
-        return proposition + 1, haut      # si le secret est au-dessus
-    return bas, proposition - 1           #si  le secret est en dessous
+        return proposition + 1, haut      # le secret est au-dessus
+    return bas, proposition - 1           # le secret est en dessous
 
 
+                                                    
+def jeu_de_optimaAI(a, b, max_essai, nombre_secret):
+    """OptimaAI joue au même jeu que le joueur : mêmes règles, même secret.
+    Retourne (score, essais_utilises, propositions) si trouvé,
+    (None, max_essai, propositions) sinon.
+    """
+    print("OptimaAI entre en jeu...!")
+    bas, haut = a, b            # bornes PROPRES Optima : a et b restent ceux du niveau(utile pour calculer le score)
+    propositions = []
 
-def jeu_de_optimaAI(a,b,max_essai,nombre_secret):
-    print("lancer pour OptimaAI....!")
-    # Jeu de l'ordinateur : Recherche dichotomique 
-    liste_prop_ordi = []
-    essai = 0
-    proposition_ordinateur = choisir_proposition(a,b)
-    liste_prop_ordi.append(proposition_ordinateur)
-    if GamePhilosophia.verifier_proposition(nombre_secret, proposition_ordinateur) == 0:
-        score_ordi = GamePhilosophia.calculer_score(essai, a, b, max_essai)   # essai = essais UTILISÉS
-        essai = 1
-    else:
-        essai = essai + 1
-        resultat_ordi = GamePhilosophia.verifier_proposition(nombre_secret, proposition_ordinateur)
-        while resultat_ordi != 0:
-            a , b = mettre_a_jour_bornes(a,b,proposition_ordinateur,resultat_ordi)
-            proposition_ordinateur = choisir_proposition(a,b)
-            liste_prop_ordi.append(proposition_ordinateur)
-            resultat_ordi = GamePhilosophia.verifier_proposition(nombre_secret, proposition_ordinateur)
-            essai = essai + 1
-        score_ordi = GamePhilosophia.calculer_score(essai, a, b, max_essai)
-    print(f"L'ordinateur a trouvé en {essai} essai(s).")
-    print(f"Score ordi  de la partie : {score_ordi}")
-    print("OptimaAI a joué : ",liste_prop_ordi )
-    return score_ordi , essai ,liste_prop_ordi
+    for essai in range(1, max_essai + 1):
+        proposition = choisir_proposition(bas, haut)
+        propositions.append(proposition)
+        resultat = GamePhilosophia.verifier_proposition(nombre_secret, proposition)
+
+        if resultat == 0:
+            score = GamePhilosophia.calculer_score(essai, a, b, max_essai)   # Evaluée  dans les mêmes connexions que gamers
+            print(f"OptimaAI a trouvé en {essai} essai(s). Score : {score}")
+            print("OptimaAI a joué :", propositions)
+            return score, essai, propositions
+
+        bas, haut = mettre_a_jour_bornes(bas, haut, proposition, resultat)
+
+    # la boucle est allée au bout sans trouver : donc Optima a perdu ....
+    print(f"OptimaAI n'a pas trouvé en {max_essai} essais.")
+    print("OptimaAI a joué :", propositions)
+    return None, max_essai, propositions
