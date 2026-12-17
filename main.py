@@ -3,25 +3,41 @@
 
 
 # ON IMPORTE LES MODULES DONT ON A BESOIN
-from game import jouer_partie
-from logic import choisir_niveau, identite_joueur
+from game import jouer_partie_for_gamer
+from UserGamer import choisir_niveau, identite_joueur
 from history import historique
+
+import OptimaAI
+import UserGamer
+import GamePhilosophia 
 
 from datetime import datetime
 
-# PROGRAMME PRINCIPAL
+
+# ------PROGRAMME PRINCIPAL------
 if __name__ == "__main__":
-    nom_joueur = identite_joueur()
-    tuple_info, niveau_choisi = choisir_niveau()
+    nom_joueur = identite_joueur()       # On receuille les info chez le joueur 
+    tuple_info, niveau_choisi = choisir_niveau() # il définit son niveau 
 
-    debut = datetime.now()     # avant la boucle cachée ici dans jouer_partie
+    debut = datetime.now()               # avant la boucle cachée ici dans jouer_partie
 
-    a, b, max_essai = tuple_info
-    score, nbr_essai_utilises = jouer_partie(a, b, max_essai)
+    a, b, max_essai = tuple_info          # on recupère les infos du niveau choisi
+    nombre_secret = GamePhilosophia.generer_nombre(a, b) # on génère le nombre secret avec ces infos
+
+    # boucle : le joueur joue !!
+    score, nbr_essai_utilises ,propositions_joueur = jouer_partie_for_gamer(a=a, b=b, max_essai=max_essai,nombre_secret=nombre_secret)
+
+    # Wai!! OptimaAI joue 
+    score_ordi , essai ,proppropositions_OptimaAI = OptimaAI.jeu_de_optimaAI(a=a,b=b,max_essai=max_essai,nombre_secret=nombre_secret)
 
 
     duree = (datetime.now() - debut).total_seconds()    # à la fin
     print('Vous aviez mis {:.2f} sec.'.format(duree))
+
+
+    print('Résumé rapide .....')
+    print("Optima",proppropositions_OptimaAI)
+    print("joueur",propositions_joueur)
 
     if score is not None:   # pas de score en cas de défaite : rien à enregistrer
         historique(nom_joueur=nom_joueur,
@@ -29,3 +45,5 @@ if __name__ == "__main__":
                    nbr_essai=nbr_essai_utilises,
                    niveau=niveau_choisi,
                    nom_fichier="historique.csv")
+        
+    
