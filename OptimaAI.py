@@ -25,8 +25,8 @@ def jouer_partie_for_optimaAI(a, b, max_essai, nombre_secret):
     Retourne (score, essais_utilises, propositions) si trouvé,
     (None, max_essai, propositions) sinon.
     """
-    print("OptimaAI avait joué avec vous Wahh...!")
-    bas, haut = a, b            # bornes PROPRES Optima : a et b restent ceux du niveau(utile pour calculer le score)
+    print("OptimaAI avait joué avec vous ...!")
+    bas, haut = a, b            # bornes propres à Optima : a et b restent ceux du niveau(utile pour calculer le score)
     propositions = []
 
     for essai in range(1, max_essai + 1):
