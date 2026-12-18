@@ -20,12 +20,12 @@ def mettre_a_jour_bornes(bas, haut, proposition, resultat):
 
 
                                                     
-def jeu_de_optimaAI(a, b, max_essai, nombre_secret):
+def jouer_partie_for_optimaAI(a, b, max_essai, nombre_secret):
     """OptimaAI joue au même jeu que le joueur : mêmes règles, même secret.
     Retourne (score, essais_utilises, propositions) si trouvé,
     (None, max_essai, propositions) sinon.
     """
-    print("OptimaAI entre en jeu...!")
+    print("OptimaAI avait joué avec vous Wahh...!")
     bas, haut = a, b            # bornes PROPRES Optima : a et b restent ceux du niveau(utile pour calculer le score)
     propositions = []
 

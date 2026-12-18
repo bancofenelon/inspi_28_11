@@ -19,20 +19,21 @@ if __name__ == "__main__":
     nom_joueur = identite_joueur()       # On receuille les info chez le joueur 
     tuple_info, niveau_choisi = choisir_niveau() # il définit son niveau 
 
-    debut = datetime.now()               # avant la boucle cachée ici dans jouer_partie
-
     a, b, max_essai = tuple_info          # on recupère les infos du niveau choisi
     nombre_secret = GamePhilosophia.generer_nombre(a, b) # on génère le nombre secret avec ces infos
 
     # boucle : le joueur joue !!
+    debut = datetime.now()               # avant la boucle cachée ici dans jouer_partie
     score, nbr_essai_utilises ,propositions_joueur = jouer_partie_for_gamer(a=a, b=b, max_essai=max_essai,nombre_secret=nombre_secret)
-
-    # Wai!! OptimaAI joue 
-    score_ordi , essai ,proppropositions_OptimaAI = OptimaAI.jeu_de_optimaAI(a=a,b=b,max_essai=max_essai,nombre_secret=nombre_secret)
-
-
     duree = (datetime.now() - debut).total_seconds()    # à la fin
     print('Vous aviez mis {:.2f} sec.'.format(duree))
+
+
+    # Wai!! OptimaAI joue 
+    #debut_optima = datetime.now()
+    score_ordi , essai ,proppropositions_OptimaAI = OptimaAI.jouer_partie_for_optimaAI(a=a,b=b,max_essai=max_essai,nombre_secret=nombre_secret)
+    #duree_optima = (datetime.now() - debut_optima).total_seconds() 
+    #print('Optima a  mis {:.2f} sec.'.format(duree_optima)) 
 
 
     print('Résumé rapide .....')
