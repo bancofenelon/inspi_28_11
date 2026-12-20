@@ -244,4 +244,4 @@ OptimaAI gagne cette manche !
 
 Au départ, ce dépôt n'était qu'un petit exercice de révision. Puis l'inspiration est venue d'en faire un truc plus poussé : un jeu, un score pensé pour comparer les niveaux, et un adversaire qui joue la dichotomie parfaite.
 
-Si vous avez des idées d'amélioration, des limites à signaler ou des suggestions, partage-les. Le dépôt est open source : **clone-le, améliore-le, partage-le !**
+Si tu as des idées d'amélioration, des limites à signaler ou des suggestions, partage-les. Le dépôt est open source : **clone-le, améliore-le, partage-le !**
