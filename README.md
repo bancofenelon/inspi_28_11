@@ -40,7 +40,6 @@ python main.py
 
 **Info** : avec `n` essais, la dichotomie couvre au plus `2ⁿ − 1` valeurs. L'optimum est donc le plus petit `n` tel que `2ⁿ − 1 ≥ N`, soit `⌈log2(N + 1)⌉` : c'est le nombre minimal d'étapes (ou de bits) pour distinguer `N` possibilités à l'aide de décisions binaires.
 
-<!-- [SUGGESTION 4 — début] Astuce de stratégie, utile à un nouveau joueur. Pour la garder : supprime ces deux lignes de marqueurs. Pour la refuser : supprime tout le bloc. -->
 ## Astuce : la dichotomie
 
 La meilleure méthode consiste à toujours proposer le **milieu** de l'intervalle encore possible : chaque réponse (« trop petit » ou « trop grand ») élimine la moitié des valeurs.
@@ -58,7 +57,7 @@ Exemple au niveau moyen (1 à 100), nombre secret 83 :
 | 7     | 83          | Trouvé !   |                    |
 
 Avec 100 valeurs possibles, 7 essais suffisent toujours, quel que soit le nombre secret.
-<!-- [SUGGESTION 4 — fin] -->
+
 
 ## Calcul du score
 
@@ -207,7 +206,7 @@ OptimaAI gagne cette manche !
 
 > Point intéressant de `history.py` : la fonction vérifie d'abord si le joueur existe déjà dans le fichier avant de l'ajouter, ce qui garantit une seule ligne par joueur dans la base (au format CSV : pseudo, score, essais, niveau). Un nouveau score ne remplace l'ancien que s'il est **plus petit**. Le fichier `historique.csv` est créé automatiquement lors du premier score enregistré.
 
-<!-- [SUGGESTION 2 — début] Carte des dépendances. Pour la garder : supprime ces deux lignes de marqueurs. Pour la refuser : supprime tout le bloc. -->
+
 ### Modularité : Qui importe quoi
 
 `GamePhilosophia.py` ne dépend d'aucun autre fichier du projet : le joueur et OptimaAI jouent donc exactement avec les mêmes règles.
@@ -217,7 +216,7 @@ OptimaAI gagne cette manche !
 - `OptimaAI.py` : `GamePhilosophia`
 - `history.py` : `utilitaires`
 - `main.py` : tous les autres sauf `utilitaires`
-<!-- [SUGGESTION 2 — fin] -->
+
 
 ## Pistes d'amélioration
 
