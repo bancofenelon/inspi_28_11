@@ -1,10 +1,5 @@
-import datetime as dt
 
-
-def compte_a_rebours():
-    """Fonction qui va évaluer la durée de chaque session."""
-    pass
-
+# utilitaires qui n'ont rien à avoir avec le programme du jeu: des méthodes plus générales
 
 def convertir_en_entier(texte):
     """Retourne l'entier correspondant à texte, ou None si impossible.

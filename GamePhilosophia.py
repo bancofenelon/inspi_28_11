@@ -9,6 +9,15 @@ import random
 
 
 
+# NIVEAUX avec leur détails respectifS 
+NIVEAUX = {
+    1: ("Facile", 1, 70, 10),
+    2: ("Moyen", 1, 100, 8),
+    3: ("Difficile", -20, 120, 8)}
+
+
+
+
 def calculer_score(nbr_essai, a, b, max_essai):
     """Plus le score est petit, meilleur il est. Négatif = très bon."""
     optimum = math.ceil(math.log2(b - a + 2))

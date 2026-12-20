@@ -8,7 +8,7 @@ from UserGamer import choisir_niveau, identite_joueur
 from history import historique
 
 import OptimaAI
-import UserGamer
+
 import GamePhilosophia 
 
 from datetime import datetime

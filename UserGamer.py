@@ -4,12 +4,12 @@
 from utilitaires import convertir_en_entier
 
 
-
 # NIVEAUX avec leur détails respectifS 
 NIVEAUX = {
     1: ("Facile", 1, 70, 10),
     2: ("Moyen", 1, 100, 8),
     3: ("Difficile", -20, 120, 8)}
+
 
 
 def identite_joueur():

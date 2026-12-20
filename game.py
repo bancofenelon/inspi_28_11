@@ -9,8 +9,8 @@ import GamePhilosophia
 
 def jouer_partie_for_gamer(a, b, max_essai,nombre_secret):
     """Toute la logique du jeu pour le joueur externe.
-    Retourne (score, essais_utilises) si victoire,
-    (None, max_essai) si défaite.
+    Retourne (score,essai_consomme , propositions_joueur) si victoire,
+    (None, essai_consomme , propositions_joueur) si défaite.
     """
     print(f"Le nombre secret est compris entre {a} et {b}. "
           f"Vous avez {max_essai} essais.\n"
