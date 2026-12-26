@@ -1,53 +1,52 @@
-## Utf-8 inspiration__: mes heures de pauses dans des voyages du coding ....!
-# -- le programme est aussi une modélisation du monde. Fen!!
-
-
-# ON IMPORTE LES MODULES DONT ON A BESOIN
-from game import jouer_partie_for_gamer
-from UserGamer import choisir_niveau, identite_joueur
-from history import historique
-
-import OptimaAI
-
-import GamePhilosophia 
+"""Programme principal : le joueur affronte un ou plusieurs robots sur le même nombre secret."""
 
 from datetime import datetime
 
+import GamePhilosophia
+import UserGamer
+from Partie import Partie, faire_jouer
+from Joueurs import Humain, OptimaAI, OptimusAI
+from history import historique
 
-# ------PROGRAMME PRINCIPAL------
-if __name__ == "__main__":
-    nom_joueur = identite_joueur()       # On receuille les info chez le joueur 
-    tuple_info, niveau_choisi = choisir_niveau()        # il définit son niveau 
-
-    a, b, max_essai = tuple_info         #on recupère les infos du niveau choisi
-    nombre_secret = GamePhilosophia.generer_nombre(a, b) # on génère le nombre secret avec ces infos
-
-    # boucle : le joueur joue !!
-    debut = datetime.now()               # avant la boucle cachée ici dans jouer_partie
-    score, nbr_essai_utilises ,propositions_joueur = jouer_partie_for_gamer(a=a, b=b, max_essai=max_essai,nombre_secret=nombre_secret)
-    duree = (datetime.now() - debut).total_seconds()     # à la fin
-    if score is not None:                #pas de durée affichée après une défaite
-        print('Vous aviez mis {:.2f} sec.'.format(duree)) 
-
-    # Wai!! OptimaAI joue 
-    #debut_optima = datetime.now()
-    score_optima , essai ,proppropositions_OptimaAI = OptimaAI.jouer_partie_for_optimaAI(a=a,b=b,max_essai=max_essai,nombre_secret=nombre_secret)
-    #duree_optima = (datetime.now() - debut_optima).total_seconds() 
-    #print('Optima a  mis {:.2f} sec.'.format(duree_optima)) 
+# Les robots disponibles : nom affiché -> classe.
+ADVERSAIRES = {"OptimaAI": OptimaAI, "OptimusAI": OptimusAI}
 
 
-    print('Résumé rapide .....')
-    print("Optima",proppropositions_OptimaAI)
-    print("joueur",propositions_joueur)
+def main():
+    nom_joueur = UserGamer.identite_joueur()
+    (a, b, max_essai), niveau_choisi = UserGamer.choisir_niveau()
+    noms_robots = UserGamer.choisir_adversaires(list(ADVERSAIRES)) 
+    nombre_secret = GamePhilosophia.generer_nombre(a, b)           # un seul nombre secret pour tous
 
-    vainqueur = GamePhilosophia.determiner_vainqueur(score, score_optima)
-    print(GamePhilosophia.MESSAGES_VERDICT[vainqueur])
+    # la partie du joueur elle est chronométrée.
+    partie_joueur = Partie(a, b, max_essai, nombre_secret)
+    UserGamer.afficher_intro(a, b, max_essai)
+    debut = datetime.now()
+    faire_jouer(Humain(), partie_joueur)
+    duree = (datetime.now() - debut).total_seconds()
+    UserGamer.afficher_bilan_joueur(partie_joueur, duree)
 
-    if score is not None:   # pas de score en cas de défaite : rien à enregistrer
+    #chaque robot choisi joue le même nombre, avec les mêmes règles
+    parties = {UserGamer.JOUEUR: partie_joueur}
+    for nom in noms_robots:
+        partie = Partie(a, b, max_essai, nombre_secret)
+        faire_jouer(ADVERSAIRES[nom](a, b), partie)
+        parties[nom] = partie
+        UserGamer.afficher_bilan_robot(nom, partie)
+    UserGamer.afficher_resume(parties)
+
+    #verdict : le plus petit score gagne
+    scores = {nom: partie.score for nom, partie in parties.items()}
+    UserGamer.afficher_verdict(GamePhilosophia.determiner_gagnants(scores))
+
+    # seulement si le joueur a trouvé le nombre
+    if partie_joueur.gagnee:
         historique(nom_joueur=nom_joueur,
-                   nouveau_score=score,
-                   nbr_essai=nbr_essai_utilises,
+                   nouveau_score=partie_joueur.score,
+                   nbr_essai=partie_joueur.essais_utilises,
                    niveau=niveau_choisi,
                    nom_fichier="historique.csv")
-        
-    
+
+
+if __name__ == "__main__":
+    main()
